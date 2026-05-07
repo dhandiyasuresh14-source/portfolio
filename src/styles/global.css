@@ -1,0 +1,597 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.skill-card {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  border-color: transparent;
+}
+.service-card:hover h3 {
+  color: #5f2eea;
+}
+.portfolio-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.portfolio-card img {
+  width: 100%;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(95,46,234,0.9), rgba(123,97,255,0.9));
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: all 0.4s ease;
+  text-align: center;
+}
+
+.overlay h3 {
+  margin-bottom: 5px;
+  transform: translateY(20px);
+  transition: 0.4s;
+}
+
+.overlay p {
+  font-size: 14px;
+  opacity: 0.8;
+  transform: translateY(20px);
+  transition: 0.4s;
+}
+
+/* Hover Effects */
+.portfolio-card:hover img {
+  transform: scale(1.1);
+}
+
+.portfolio-card:hover .overlay {
+  opacity: 1;
+}
+
+.portfolio-card:hover .overlay h3,
+.portfolio-card:hover .overlay p {
+  transform: translateY(0);
+}
+.client-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.client-card img {
+  transition: 0.3s;
+}
+
+.client-card:hover img {
+  opacity: 1;
+}
+.client-card img {
+  filter: grayscale(100%);
+  transition: 0.3s;
+}
+
+.client-card:hover img {
+  filter: grayscale(0%);
+  transform: scale(1.1);
+}
+.timeline {
+  position: relative;
+}
+
+/* Center line */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: #ddd;
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 1fr 40px 1fr; /* tighter center */
+  align-items: center;
+  margin-bottom: 70px;
+}
+
+/* LEFT SIDE */
+.timeline-item .left {
+  display: flex;
+  justify-content: flex-end;  
+  padding-right: 0;           
+}
+
+.timeline-item .left img {
+  width: 140px;
+  opacity: 0.7;
+  margin-right: 100px;  
+}
+
+/* CENTER DOT */
+.timeline-item .center {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border: 3px solid #5f2eea;
+  border-radius: 50%;
+}
+
+/* RIGHT SIDE */
+.timeline-item .right {
+  padding-left: 15px;
+}
+
+.timeline-item .right .date {
+  font-size: 14px;
+  color: #777;
+}
+
+.timeline-item .right h3 {
+  color: #5f2eea;
+  margin: 5px 0;
+}
+
+.timeline-item .right p {
+  color: #555;
+  font-size: 14px;
+}
+.timeline-item .left {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+}
+.timeline-item .left::after {
+  content: "";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  width: 70px;
+  height: 2px;
+  background: linear-gradient(to right, #bbb, #eee);
+  transform: translateY(-50%);
+}
+@media (max-width: 768px) {
+  #statistics .container > div {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  #statistics .container > div {
+    grid-template-columns: 1fr !important;
+  }
+}
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* Card */
+.blog-card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.blog-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+
+/* Image */
+.blog-img {
+  position: relative;
+  overflow: hidden;
+}
+
+.blog-img img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: 0.4s;
+}
+
+.blog-card:hover img {
+  transform: scale(1.08);
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.25);
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.blog-card:hover .overlay {
+  opacity: 1;
+}
+
+/* Button */
+.overlay button {
+  padding: 10px 22px;
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.overlay button:hover {
+  background: #fff;
+  color: #333;
+}
+
+/* Content */
+.blog-content {
+  padding: 20px;
+}
+
+.blog-content h3 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.blog-content p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+}
+@media (max-width: 768px) {
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+a:hover {
+  opacity: 0.7;
+}
+.nav-card:hover {
+  transform: translateY(-5px);
+  background: #e9e9ff;
+  cursor: pointer;
+}
+a:hover div {
+  transform: translateY(-3px);
+  transition: 0.3s;
+}
+a span {
+  transition: 0.3s;
+}
+
+a:hover span {
+  transform: translateX(-4px);
+}
+
+a:hover span:last-child {
+  transform: translateX(4px); 
+}
+/* base hidden state */
+.fade-slide {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+/* when visible */
+.fade-slide.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* optional: left & right variants */
+.fade-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: all 0.8s ease;
+}
+
+.fade-left.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.fade-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: all 0.8s ease;
+}
+
+.fade-right.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+.fade-slide { opacity: 0; transform: translateY(40px); transition: 0.8s; }
+.fade-slide.show { opacity: 1; transform: translateY(0); }
+
+.fade-left { opacity: 0; transform: translateX(-40px); transition: 0.8s; }
+.fade-left.show { opacity: 1; transform: translateX(0); }
+
+.fade-right { opacity: 0; transform: translateX(40px); transition: 0.8s; }
+.fade-right.show { opacity: 1; transform: translateX(0); }
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.blog-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.3s ease;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.blog-card:hover {
+  transform: translateY(-8px);
+}
+
+.blog-img img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+/* 👇 THIS FIXES YOUR HEIGHT + TEXT */
+.blog-content {
+  padding: 20px;
+  min-height: 140px; 
+}
+
+.blog-content h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.blog-content p {
+  font-size: 14px;
+  color: #666;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fade-slide,
+.fade-left,
+.fade-right {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.6s ease;
+}
+
+.fade-left {
+  transform: translateX(-40px);
+}
+
+.fade-right {
+  transform: translateX(40px);
+}
+
+.show {
+  opacity: 1;
+  transform: translate(0);
+}
+.fade-left:hover span {
+  transform: translateX(-5px);
+}
+
+.fade-right:hover span {
+  transform: translateX(5px);
+}
+.hero-wrapper {
+  /* background-image: url("/bg.jpg"); */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  position: relative;
+  color: white;
+}
+.hero-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgb(4, 9, 102);
+}
+.hero-wrapper > * {
+  position: relative;
+  z-index: 2;
+}
+.hero {
+  background: transparent;
+}
+/* 🔥 Service Card Base */
+.service-card {
+  background: #fff;
+  padding: 30px;
+  text-align: center;
+  border-radius: 12px;
+  transition: all 0.4s ease;
+  border: 1px solid #f1f1f1;
+  cursor: pointer;
+}
+
+/* 🚀 HOVER EFFECT */
+.service-card:hover {
+  transform: translateY(-10px) scale(1.05); /* upar + thoda bada */
+  background: rgba(12, 16, 95, 0.9); /* dark blue theme */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* 🔥 TEXT COLOR CHANGE ON HOVER */
+.service-card:hover h3,
+.service-card:hover p {
+  color: #fff;
+}
+
+/* 💡 IMAGE STYLE */
+.service-card img {
+  width: 60px; /* bigger image */
+  height: 60px;
+  object-fit: contain;
+  transition: 0.3s ease;
+}
+
+/* 🔥 IMAGE HOVER EFFECT */
+.service-card:hover img {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.6));
+}
+
+/* 🎯 CENTER ALIGN PERFECT */
+.service-card div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* 🔷 Service Card Base */
+.service-card {
+  background: #b2d2f3; /* light blue shade */
+  padding: 30px;
+  text-align: center;
+  border-radius: 12px;
+  transition: all 0.4s ease;
+  border: 1px solid #dbeafe;
+  cursor: pointer;
+}
+
+/* 🚀 Hover Effect */
+.service-card:hover {
+  transform: translateY(-12px) scale(1.08); /* upar + bada */
+  background: #5d94dcc7; /* thoda aur blue */
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* 🖼 Image Style (BIG) */
+.service-card img {
+  width: 100px;   /* 🔥 bigger image */
+  height: 100px;
+  object-fit: contain;
+  transition: 0.3s ease;
+}
+
+/* 🔥 Image Hover Animation */
+.service-card:hover img {
+  transform: scale(1.2);
+}
+
+/* 🎯 Center Image */
+.service-card div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 📝 Text */
+.service-card h3 {
+  color: #150401;
+}
+
+.service-card p {
+  color: #555;
+}
+/* 🔷 Client Card Base */
+.client-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+/* 🚀 Hover Effect */
+.client-card:hover {
+  transform: translateY(-10px) scale(1.08); /* upar + bada */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  background: #f0f4ff; /* light blue touch */
+  border: 1px solid #c7d2fe;
+}
+
+/* 🖼 Image effect */
+.client-card img {
+  max-width: 100%;
+  opacity: 0.8;
+  transition: 0.3s ease;
+}
+
+/* 🔥 Image hover */
+.client-card:hover img {
+  opacity: 1;
+  transform: scale(1.1);
+}
